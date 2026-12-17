@@ -25,6 +25,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #f5b1
 header{background:var(--band);color:#fff;padding:14px 0 0}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;justify-content:space-between;margin-bottom:12px}
 .top b{font-family:Nunito,sans-serif;font-size:20px;font-weight:900}
+.tit{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
+.volver{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:600;font-size:16px;text-decoration:none;opacity:.85}
+.volver:hover{text-decoration:underline;opacity:1}
 .et{display:flex;background:rgba(255,255,255,.14);border-radius:999px;padding:4px}
 .et button{border:0;background:none;color:#fff;min-height:40px;padding:0 18px;border-radius:999px;font-weight:700;cursor:pointer}
 .et button[aria-pressed=true]{background:#fff;color:#1b3a6b}
@@ -137,7 +140,7 @@ footer{padding:0 0 24px;font-size:14px;color:var(--mute)}
 </head>
 <body>
 <header><div class="w">
- <div class="top"><b>Razonar y probar</b>
+ <div class="top"><span class="tit"><a class="volver" href="../">← Todos los materiales</a><b>Razonar y probar</b></span>
   <div class="et" role="group" aria-label="Etapa"><button type="button" data-et="P" aria-pressed="true">Primaria</button><button type="button" data-et="E" aria-pressed="false">ESO</button></div>
  </div>
  <nav id="nav" aria-label="Pantallas"></nav>
