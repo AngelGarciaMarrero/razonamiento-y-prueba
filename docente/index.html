@@ -165,6 +165,7 @@ select{min-height:48px;font-size:16px;padding:0 12px;border-radius:12px;border:2
 .cuad th{background:var(--card);font-family:Nunito,sans-serif}
 .niv{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .niv span{font-size:13.5px;font-weight:600;background:var(--card);border-radius:999px;padding:3px 10px}
+.niv span b{font-family:Nunito,sans-serif;font-weight:900;margin-right:4px}
 ol.taller{margin:6px 0 0;padding-left:22px}ol.taller li{margin-bottom:8px}
 ol.taller b{font-family:Nunito,sans-serif}
 details.form{border:1px solid var(--line);border-radius:14px;padding:6px 16px 12px}
@@ -268,7 +269,7 @@ footer{border-top:1px solid var(--line);padding:18px 0;font-size:14px;color:var(
  </div>
  <div><h2>Evaluar sin agobio</h2><p class="lead" style="margin-bottom:6px">Cada día, solo cuatro o cinco alumnos. En tres o cuatro semanas tienes a todo el grupo.</p>
   <p style="margin:0 0 4px;font-size:16px">Durante el trabajo en parejas, anota para cada uno:</p>
-  <div class="niv"><span>0 · Sin razones</span><span>1 · Un ejemplo</span><span>2 · Varios ejemplos</span><span>3 · Ejemplo que explica</span><span>4 · Razón general</span></div>
+  <div class="niv"><span><b>0</b> Sin razones</span><span><b>1</b> Un ejemplo</span><span><b>2</b> Varios ejemplos</span><span><b>3</b> Ejemplo que explica</span><span><b>4</b> Razón general</span></div>
   <div class="niv"><span>Ayuda: mucha</span><span>alguna</span><span>ninguna</span></div>
   <p style="margin:8px 0 10px;font-size:16px">El nivel dice <b>qué</b> razonamiento hay; la ayuda, <b>cómo</b>, que es lo que separa los niveles de la rúbrica oficial.</p>
   <div class="btns"><button class="sec" id="copReg" type="button">Copiar la plantilla de registro</button><span class="copiado" id="copRegOk" aria-live="polite"></span></div>
@@ -300,9 +301,9 @@ const MOV=[
  ['¿Y si…?','3.2','Se cambia un dato o una condición y se anticipa qué pasará antes de calcular.','«¿Y si fueran 25 en lugar de 24? ¿Qué cambia?»',''],
  ['¿Pasa con todos?','3.1','Se busca una regla a partir de varios casos y se intenta explicar por qué funciona.','«Busca otros números que cumplan… ¿Qué tienen en común?»',''],
  ['Predice antes de calcular','4.1','Se pide una predicción razonada que luego se comprueba con el cálculo o con una herramienta.','«Sin calcularlo, ¿qué saldrá en el paso 50? Luego compruébalo.»','C'],
- ['Escribe los pasos','4.1 · 4.2','Se convierte la resolución en instrucciones que otra persona o un programa pueda seguir.','«Escribe las instrucciones para que un robot lo resuelva con cualquier número.»','C']
+ ['Escribe los pasos','4.1 y 4.2','Se convierte la resolución en instrucciones que otra persona o un programa pueda seguir.','«Escribe las instrucciones para que un robot lo resuelva con cualquier número.»','C']
 ];
-$('movs').innerHTML=MOV.map(([n,c,d,e,k])=>`<div class="mov ${k}"><span class="k">Criterio ${c}</span><b>${n}</b><p>${d}</p><i>${e}</i></div>`).join('');
+$('movs').innerHTML=MOV.map(([n,c,d,e,k])=>`<div class="mov ${k}"><span class="k">${/ y /.test(c)?'Criterios':'Criterio'} ${c}</span><b>${n}</b><p>${d}</p><i>${e}</i></div>`).join('');
 
 const EJ=[
  {et:'1.er ciclo',c:'P',sen:'Sentido numérico',mov:'¿Tiene razón?',crit:'3.1',
@@ -320,7 +321,7 @@ const EJ=[
   b:'«Sin calcular: ¿hay más yogures en 15 paquetes de 12 o en 12 paquetes de 15? Explícalo con un dibujo. ¿Pasa con cualquier par de números?»',
   mirar:'Que pase del cálculo a la razón: una disposición rectangular vista de las dos formas (ejemplo que explica la propiedad conmutativa).',
   bloq:'«Dibuja los yogures en filas. ¿Qué pasa si giras el dibujo?»'},
- {et:'1.º-2.º ESO',c:'E',sen:'Sentido algebraico',mov:'Predice antes de calcular',crit:'3.1 · 4.1',
+ {et:'1.º-2.º ESO',c:'E',sen:'Sentido algebraico',mov:'Predice antes de calcular',crit:'3.1 y 4.1',
   a:'«Calcula los cinco primeros términos de la sucesión aₙ = 3n + 1.»',
   b:'«Con palillos se hacen cuadrados en fila: 4, 7, 10… palillos. ¿Cuántos harán falta para 50 cuadrados? Predícelo, compruébalo con una hoja de cálculo y explica tu fórmula a partir del dibujo.»',
   mirar:'Que la fórmula salga del dibujo (1 palillo inicial + 3 por cada cuadrado) y no solo de la tabla, y que compruebe la predicción.',
@@ -330,7 +331,7 @@ const EJ=[
   b:'«¿Qué le pasa a la media si a todos se les sube un punto? ¿Y si solo se le sube a uno? ¿Y si se multiplican todas por 2? Formula una regla para cada caso y explica por qué se cumple con cualquier conjunto de notas.»',
   mirar:'Que generalice con letras: (x₁+1 + … + xₙ+1)/n = media + 1, y no se quede en comprobarlo con estas cinco notas.',
   bloq:'«Prueba con solo dos notas. ¿Qué pasa con la suma? ¿Y al dividir?»'},
- {et:'4.º ESO',c:'E',sen:'Sentido espacial',mov:'¿Pasa con todos? · Escribe los pasos',crit:'3.1 · 4.2',
+ {et:'4.º ESO',c:'E',sen:'Sentido espacial',mov:'«¿Pasa con todos?» y «Escribe los pasos»',crit:'3.1 y 4.2',
   a:'«Calcula la suma de los ángulos interiores de un hexágono.»',
   b:'«Investiga en GeoGebra la suma de los ángulos de polígonos de 3 a 8 lados. Formula una regla, explica por qué funciona dividiendo en triángulos y crea una fórmula en una hoja de cálculo para cualquier número de lados. ¿Vale también para polígonos cóncavos?»',
   mirar:'Que justifique la regla (n − 2)·180° con la triangulación, no solo con la tabla de GeoGebra, y que ponga a prueba el caso cóncavo.',
@@ -341,7 +342,7 @@ const ETS=['Todas',...EJ.map(e=>e.et)];
 function drawEj(){
  $('filtros').innerHTML=ETS.map(e=>`<button aria-pressed="${e===filtro}" data-f="${esc(e)}">${esc(e)}</button>`).join('');
  $('ejs').innerHTML=EJ.filter(e=>filtro==='Todas'||e.et===filtro).map(e=>`<article class="ej">
-  <div class="cab"><span class="pill ${e.c}">${esc(e.et)}</span><span class="pill S">${esc(e.sen)}</span><span class="pill ${/4\./.test(e.crit)?'C':'S'}">Criterio ${esc(e.crit)}</span><span class="pill S">Movimiento: ${esc(e.mov)}</span></div>
+  <div class="cab"><span class="pill ${e.c}">${esc(e.et)}</span><span class="pill S">${esc(e.sen)}</span><span class="pill ${/4\./.test(e.crit)?'C':'S'}">${/ y /.test(e.crit)?'Criterios':'Criterio'} ${esc(e.crit)}</span><span class="pill S">Movimiento: ${esc(e.mov)}</span></div>
   <div class="ad"><div class="box old"><h4>Así viene en el libro</h4><div class="t">${esc(e.a)}</div></div><div class="arr" aria-hidden="true">→</div><div class="box new ${e.c}"><h4>Mejorado</h4><div class="t">${esc(e.b)}</div></div></div>
   <div class="det"><div><h4>Qué mirar en las respuestas</h4>${esc(e.mirar)}</div><div><h4>Si se bloquean</h4>${esc(e.bloq)}</div><div><h4>Para cerrar</h4>«¿Qué hemos descubierto? ¿Cómo estamos seguros de que pasa siempre?»</div></div>
  </article>`).join('');
@@ -369,7 +370,7 @@ function drawRes(r){
  if(!r){return}
  const vs=Array.isArray(r.versiones)?r.versiones:[];
  o.innerHTML=`${r.diagnostico?`<h3>Qué pide ahora</h3><p style="margin:0 0 14px">${esc(r.diagnostico)}</p>`:''}
- <h3>Tres versiones</h3>${vs.map(v=>`<div class="ver ${/^4/.test(String(v.criterio))?'C':''}"><span class="pill ${/^4/.test(String(v.criterio))?'C':'E'}">${esc(v.movimiento)} · criterio ${esc(v.criterio)}</span><div class="t">${esc(v.enunciado)}</div><div class="m"><b>Qué mirar:</b> ${esc(v.que_mirar)}</div></div>`).join('')}
+ <h3>Tres versiones</h3>${vs.map(v=>`<div class="ver ${/^4/.test(String(v.criterio))?'C':''}"><span class="pill ${/^4/.test(String(v.criterio))?'C':'E'}">${esc(v.movimiento)}, criterio ${esc(v.criterio)}</span><div class="t">${esc(v.enunciado)}</div><div class="m"><b>Qué mirar:</b> ${esc(v.que_mirar)}</div></div>`).join('')}
  ${Array.isArray(r.si_se_bloquean)&&r.si_se_bloquean.length?`<h3>Si se bloquean</h3><ul>${r.si_se_bloquean.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
  ${r.cierre?`<h3>Pregunta de cierre</h3><p style="margin:0">${esc(r.cierre)}</p>`:''}
  <p class="small" style="margin-top:12px">Propuesta generada por Claude: revísala antes de llevarla al aula.</p>`;
@@ -389,7 +390,7 @@ function drawSes(){
  $('segdet').innerHTML=`<div><h4>Qué hace el docente</h4><p>${esc(s.doc)}</p></div><div><h4>Qué hace el alumnado</h4><p>${esc(s.alu)}</p></div><div><h4>La frase clave</h4><p class="fr">${esc(s.fr)}</p></div><div><h4>Evidencia para evaluar</h4><p>${esc(s.ev)}</p></div>`;
 }
 $('sesion').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){segSel=+b.dataset.s;drawSes()}});
-const DIAS=['Lunes · C3','Martes · C4','Miércoles · C3','Jueves · C3 (3.2)','Viernes · C4'];
+const DIAS=['Lunes (C3)','Martes (C4)','Miércoles (C3)','Jueves (C3, criterio 3.2)','Viernes (C4)'];
 const FMT=['¿Siempre, a veces o nunca?','Predice y comprueba','¿Dónde está el fallo?','¿Y si…?','Escribe los pasos'];
 const SEMANA={
  '1.er ciclo':[
@@ -427,7 +428,7 @@ const FR=[
 ];
 $('frases').innerHTML=FR.map(([n,s,p])=>`<div class="frase"><div class="no">${esc(n)}</div><div class="si">${esc(s)}</div><div class="por">${esc(p)}</div></div>`).join('');
 $('copReg').addEventListener('click',async()=>{
- const t='REGISTRO DE RAZONAMIENTO\nAlumno/a\tFecha\tTarea\tNivel (0-4)\tAyuda (mucha/alguna/ninguna)\tObservación\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\t\nNiveles: 0 sin razones · 1 un ejemplo · 2 varios ejemplos · 3 ejemplo que explica · 4 razón general';
+ const t='REGISTRO DE RAZONAMIENTO\nAlumno/a\tFecha\tTarea\tNivel (0-4)\tAyuda (mucha/alguna/ninguna)\tObservación\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\t\nNiveles: 0 sin razones; 1 un ejemplo; 2 varios ejemplos; 3 ejemplo que explica; 4 razón general';
  try{await navigator.clipboard.writeText(t);$('copRegOk').textContent='Copiada. Pégala en una hoja de cálculo o en un documento.'}catch(e){$('copRegOk').textContent='No se ha podido copiar.'}
 });
 drawSes();drawSem();
@@ -460,7 +461,7 @@ const GM={
   tip:'Necesita algo que se repita o que crezca: un reparto uno a uno, una serie, un patrón de figuras.',
   mirar:{P1:'Que haga una predicción, aunque falle, y la compare con el resultado.',P23:'Que la predicción sea razonada («va de 3 en 3, así que…») y la compruebe.',ESO:'Que use una regla o una fórmula para predecir y la valide con la herramienta.'},
   bloq:['¿Qué pasa en los tres primeros casos?','¿Cuánto cambia de un caso al siguiente?','¿Puedes saltar al caso 10 sin hacer todos?']},
- pasos:{n:'Escribe los pasos',c:'4.1 · 4.2',C:1,
+ pasos:{n:'Escribe los pasos',c:'4.1 y 4.2',C:1,
   q:{P1:'Ordena las tarjetas con los pasos para resolver el problema. ¿Qué pasa si cambias el orden?',P23:'Escribe los pasos para que otro grupo resuelva el problema sin ayuda. ¿Sirven si cambian los números?',ESO:'Escribe un algoritmo (o una fórmula en la hoja de cálculo) que resuelva el problema para cualquier dato. ¿En qué casos falla?'},
   tip:'En el 1.er ciclo, prepara tú las tarjetas desordenadas. Desde el 2.º ciclo, que otro grupo siga los pasos escritos al pie de la letra.',
   mirar:{P1:'Que ordene los pasos y vea cuándo el orden importa.',P23:'Que los pasos estén completos y funcionen con otros números (otro grupo los prueba).',ESO:'Que el algoritmo sea general, lo pruebe con casos límite y corrija los fallos.'},
@@ -481,7 +482,7 @@ function genVer(){const m=GM[st.mov];const t=$('txt').value.trim()||'(enunciado 
 function drawGuia(){
  document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===st.mov));
  const m=GM[st.mov];if(!m)return;const g=grupo();
- $('guia').innerHTML=`<span class="pill ${m.C?'C':'E'}">${esc(m.n)} · criterio ${esc(m.c)} · ${esc($('etapa').value)}</span>
+ $('guia').innerHTML=`<span class="pill ${m.C?'C':'E'}">${esc(m.n)}, criterio ${esc(m.c)}, ${esc($('etapa').value)}</span>
  <h3 style="margin:10px 0 6px">Tu versión mejorada</h3>
  <textarea id="ver" aria-label="Versión mejorada del problema">${esc(st.ver)}</textarea>
  <p class="small" style="margin:4px 0 0">Edítala a tu gusto. ${esc(m.tip)}</p>
@@ -490,7 +491,7 @@ function drawGuia(){
  <div class="gbox"><h4>¿Tu versión cumple?</h4><ul class="check">${CHECK.map((c,i)=>`<li><label><input type="checkbox" data-c="${i}" ${st.chk[i]?'checked':''}>${esc(c)}</label></li>`).join('')}</ul></div>
  <div class="btns" style="margin-top:12px"><button class="go" id="copiar" type="button">Copiar la ficha</button><span class="copiado" id="copiado" aria-live="polite"></span></div>`;
 }
-function ficha(){const m=GM[st.mov];const g=grupo();return `PROBLEMA MEJORADO · ${$('etapa').value}\nMovimiento: ${m.n} (criterio ${m.c})\n\nVersión para el alumnado:\n${$('ver').value}\n\nQué mirar en las respuestas:\n${m.mirar[g]}\n\nSi se bloquean:\n${m.bloq.map(x=>'- '+x).join('\n')}\n\nEnunciado original del libro:\n${$('txt').value.trim()}`}
+function ficha(){const m=GM[st.mov];const g=grupo();return `PROBLEMA MEJORADO (${$('etapa').value})\nMovimiento: ${m.n} (criterio ${m.c})\n\nVersión para el alumnado:\n${$('ver').value}\n\nQué mirar en las respuestas:\n${m.mirar[g]}\n\nSi se bloquean:\n${m.bloq.map(x=>'- '+x).join('\n')}\n\nEnunciado original del libro:\n${$('txt').value.trim()}`}
 $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;st.mov=b.dataset.m;genVer();drawGuia()});
 $('etapa').addEventListener('change',()=>{if(st.mov){genVer();drawGuia()}});
 $('ejBtn').addEventListener('click',()=>{$('txt').value='Una caja tiene 6 filas de 8 bombones. ¿Cuántos bombones hay en la caja?';st.txt=$('txt').value;if(st.mov){genVer();drawGuia()}});

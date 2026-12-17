@@ -132,6 +132,7 @@ h2{font-size:clamp(24px,3vw,34px);font-weight:800;margin:34px 0 10px}
 .preg li{display:flex;gap:16px;align-items:center;background:var(--card);border-radius:18px;padding:16px 20px;font-family:Nunito,sans-serif;font-weight:800;font-size:clamp(21px,2.4vw,28px);line-height:1.2}
 .preg li::before{counter-increment:p;content:counter(p);flex:none;width:46px;height:46px;border-radius:50%;background:var(--band);color:#fff;display:grid;place-items:center;font-size:22px}
 .mini{display:flex;flex-wrap:wrap;gap:8px}
+.mini b{font-family:Nunito,sans-serif;font-weight:900;margin-right:6px}
 .mini span{padding:8px 14px;border-radius:999px;font-weight:700;font-size:16px}
 .mini span:nth-child(1){background:var(--s0)}.mini span:nth-child(2){background:var(--s1)}.mini span:nth-child(3){background:var(--s2)}.mini span:nth-child(4){background:var(--s3);color:var(--s3i)}.mini span:nth-child(5){background:var(--s4);color:var(--s4i)}
 .pie{display:flex;justify-content:space-between;gap:10px;margin-top:36px;padding-top:16px;border-top:1px solid var(--line)}
@@ -153,7 +154,7 @@ footer{padding:0 0 24px;font-size:14px;color:var(--mute)}
 <p class="lead">En matemáticas no basta con que algo parezca cierto. Hay que saber por qué es cierto. Ese camino tiene tres pasos.</p>
 <div class="camino">
  <div class="paso"><span class="v">Paso 1</span><h3>Creo</h3><p>Tengo una idea que me parece verdad. Se llama <b>conjetura</b>.</p><div class="q">«Par + par siempre da par.»</div></div>
- <div class="paso"><span class="v">Paso 2</span><h3>Compruebo</h3><p>Pruebo con ejemplos. Si funcionan, me lo creo más… pero todavía no estoy seguro.</p><div class="q">2 + 4 = 6 · 10 + 8 = 18</div></div>
+ <div class="paso"><span class="v">Paso 2</span><h3>Compruebo</h3><p>Pruebo con ejemplos. Si funcionan, me lo creo más… pero todavía no estoy seguro.</p><div class="q">2 + 4 = 6<br>10 + 8 = 18</div></div>
  <div class="paso p3"><span class="v">Paso 3</span><h3>Pruebo</h3><p>Encuentro una razón que vale para <b>todos</b> los números, también los que no he probado.</p><div class="q">«Porque…»</div></div>
 </div>
 <div class="reglas">
@@ -233,7 +234,7 @@ footer{padding:0 0 24px;font-size:14px;color:var(--mute)}
  <li>¿Qué pregunta nos queda para mañana?</li>
 </ol>
 <h2>¿En qué peldaño me he quedado hoy?</h2>
-<div class="mini"><span>0 · Porque sí</span><span>1 · Un ejemplo</span><span>2 · Muchos ejemplos</span><span>3 · Un ejemplo que explica</span><span>4 · Una razón para todos</span></div>
+<div class="mini"><span><b>0</b> Porque sí</span><span><b>1</b> Un ejemplo</span><span><b>2</b> Muchos ejemplos</span><span><b>3</b> Un ejemplo que explica</span><span><b>4</b> Una razón para todos</span></div>
 <p style="margin-top:12px">Y para subir un peldaño, ¿qué me falta?</p>
 </section>
 
@@ -270,7 +271,7 @@ let pel=2;
 function drawEsc(){
  $('stairs').innerHTML=PEL.map((p,i)=>`<button type="button" class="st" data-p="${i}" aria-pressed="${i===pel}"><span class="n">${i}</span><span class="t">${p.n}</span></button>`).join('');
  const p=PEL[pel];
- $('det').innerHTML=`<span class="who">Peldaño ${pel} · ${p.n}</span><blockquote>${esc(p.q[st.et])}</blockquote>${p.dib?parejas([[6,'#e0782a'],[8,'#2a63b8']],300):''}<span class="ver ${p.v[0]}">${p.v[1]}</span><p>${p.p}</p><p><b>Para subir:</b> ${p.sub}</p>`;
+ $('det').innerHTML=`<span class="who">${p.n} (peldaño ${pel})</span><blockquote>${esc(p.q[st.et])}</blockquote>${p.dib?parejas([[6,'#e0782a'],[8,'#2a63b8']],300):''}<span class="ver ${p.v[0]}">${p.v[1]}</span><p>${p.p}</p><p><b>Para subir:</b> ${p.sub}</p>`;
 }
 $('stairs').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){pel=+b.dataset.p;drawEsc()}});
 
@@ -326,7 +327,7 @@ const COM=['No da ninguna razón.','Solo un caso: no sabemos si pasa con los dem
 let ord=[],shown=false;
 function drawCv(){
  const c=CV[st.et];$('cProb').textContent=c.p;
- $('cards').innerHTML=c.r.map(([nm,tx,lv,dib],i)=>{const o=ord.indexOf(i);return `<button type="button" class="cd" data-c="${i}" ${o>=0?`data-o="${o+1}"`:''} aria-label="${esc(nm)}${o>=0?', puesto '+(o+1):''}">${o>=0?`<span class="ord" aria-hidden="true">${o+1}</span>`:''}<span class="nm">${esc(nm)}</span><span class="tx">${esc(tx)}</span>${dib?parejas(dib,260):''}${shown?`<span class="res"><b>Peldaño ${lv} · ${LV[lv]}.</b> ${COM[lv]}${o>=0&&o!==lv?' <b>(Lo pusieron en el puesto '+(o+1)+'; iba en el '+(lv+1)+'.)</b>':''}</span>`:''}</button>`}).join('');
+ $('cards').innerHTML=c.r.map(([nm,tx,lv,dib],i)=>{const o=ord.indexOf(i);return `<button type="button" class="cd" data-c="${i}" ${o>=0?`data-o="${o+1}"`:''} aria-label="${esc(nm)}${o>=0?', puesto '+(o+1):''}">${o>=0?`<span class="ord" aria-hidden="true">${o+1}</span>`:''}<span class="nm">${esc(nm)}</span><span class="tx">${esc(tx)}</span>${dib?parejas(dib,260):''}${shown?`<span class="res"><b>${LV[lv]} (peldaño ${lv}).</b> ${COM[lv]}${o>=0&&o!==lv?' <b>(Lo pusieron en el puesto '+(o+1)+'; iba en el '+(lv+1)+'.)</b>':''}</span>`:''}</button>`}).join('');
  $('cVer').disabled=ord.length<c.r.length||shown;
  $('cInfo').textContent=shown?(()=>{const ok=ord.filter((ix,p)=>c.r[ix][2]===p).length;return ok===c.r.length?'¡Orden perfecto!':`Acertaron ${ok} de ${c.r.length} puestos. ¿Por qué se confundieron en los otros?`})():ord.length<c.r.length?`Llevan ${ord.length} de ${c.r.length}. Toquen una tarjeta otra vez para quitarla.`:'Listo: ya pueden comprobar.';
 }
