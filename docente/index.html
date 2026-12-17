@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Del libro al razonamiento</title>
+<meta name="claude:search" content="Página de taller para el profesorado de Matemáticas: cómo convertir cualquier problema del libro de texto en una tarea de razonamiento y prueba (criterios 3 y 4 del currículo de Canarias). Tiene una rutina en cuatro pasos, ejemplos de antes y después por etapa, un modo guiado para mejorar un problema propio con ficha copiable, una ayuda opcional de Claude y hábitos para el día a día del aula.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1626);--ink:light-dark(#14213a,#e8edf6);--mute:light-dark(#566079,#a3adc2);
+--band:light-dark(#1b3a6b,#13284d);
+--pri:light-dark(#d96a12,#f39a4c);--prisoft:light-dark(#fdebd9,#3a2a1a);
+--eso:light-dark(#2a63b8,#6c9ce6);--esosoft:light-dark(#e2ecfa,#1b2b47);
+--c4:light-dark(#0e7c6b,#4fc7b2);--c4soft:light-dark(#dcf3ee,#143a35);
+--old:light-dark(#eef0f4,#1c2436);
+--line:light-dark(#dde3ee,#27324a);--card:light-dark(#f5f7fb,#16203a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Nunito,Inter,sans-serif;line-height:1.08;margin:0}
+button,select,textarea,input{font:inherit;color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--band);color:#fff;padding:26px 0 0}
+header h1{font-size:clamp(30px,4.4vw,48px);font-weight:900;max-width:22ch}
+header p{margin:10px 0 18px;max-width:68ch;opacity:.92}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{border:0;background:rgba(255,255,255,.12);color:#fff;min-height:48px;padding:0 18px;border-radius:12px 12px 0 0;cursor:pointer;font-weight:700;font-family:Nunito,sans-serif;font-size:17px}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tabs button:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #f5b13d;outline-offset:2px}
+main{padding:28px 0 40px}
+.pane{display:none}.pane.on{display:block}
+.idea{font-family:Nunito,sans-serif;font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.18;max-width:40ch;margin:0 0 8px}
+.lead{color:var(--mute);max-width:70ch;margin:0 0 22px}
+/* antes → después grande */
+.ad{display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1.25fr);gap:10px;align-items:stretch;margin-bottom:28px}
+@media(max-width:820px){.ad{grid-template-columns:minmax(0,1fr)}.ad .arr{transform:rotate(90deg);height:40px}}
+.box{border-radius:16px;padding:16px 20px}
+.box h4{font-size:14px;font-family:Inter,sans-serif;font-weight:600;color:var(--mute);margin-bottom:6px}
+.box .t{font-family:Nunito,sans-serif;font-weight:800;font-size:clamp(18px,2vw,22px);line-height:1.25}
+.box.old{background:var(--old)}
+.box.new{background:var(--esosoft);border-left:6px solid var(--eso)}
+.box.new.P{background:var(--prisoft);border-color:var(--pri)}
+.box.new.C{background:var(--c4soft);border-color:var(--c4)}
+.box .m{margin-top:8px;font-size:15px;color:var(--mute)}
+.arr{display:grid;place-items:center;font-size:34px;color:var(--mute)}
+/* pasos */
+.pasos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:26px}
+@media(max-width:960px){.pasos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pasos{grid-template-columns:minmax(0,1fr)}}
+.paso{background:var(--card);border-radius:16px;padding:16px 18px}
+.paso .n{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--bg);font-family:Nunito,sans-serif;font-weight:900;font-size:20px;margin-bottom:10px}
+.paso h3{font-size:20px;margin-bottom:6px}
+.paso p{margin:0;font-size:15.5px}
+h2{font-size:clamp(24px,2.8vw,30px);font-weight:800;margin:0 0 6px}
+.movs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:960px){.movs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.movs{grid-template-columns:minmax(0,1fr)}}
+.mov{border-radius:14px;padding:14px 16px;border-top:5px solid var(--eso);background:var(--card)}
+.mov.C{border-color:var(--c4)}
+.mov b{display:block;font-family:Nunito,sans-serif;font-size:19px}
+.mov .k{font-size:13px;font-weight:600;color:var(--mute)}
+.mov p{margin:6px 0 0;font-size:15.5px}
+.mov i{display:block;margin-top:6px;font-style:normal;font-size:14.5px;color:var(--mute)}
+/* ejemplos */
+.filtros{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.filtros button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
+.filtros button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ejs{display:grid;gap:18px}
+.ej{border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.ej .cab{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.pill{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+.pill.P{background:var(--prisoft);color:var(--pri)}.pill.E{background:var(--esosoft);color:var(--eso)}.pill.S{background:var(--card);color:var(--mute)}.pill.C{background:var(--c4soft);color:var(--c4)}
+.ej .ad{margin-bottom:12px}
+.det{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:820px){.det{grid-template-columns:minmax(0,1fr)}}
+.det div{background:var(--card);border-radius:12px;padding:12px 14px;font-size:15.5px}
+.det h4{font-size:14px;margin-bottom:4px;font-family:Nunito,sans-serif}
+/* herramienta */
+.tool{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px}
+@media(max-width:900px){.tool{grid-template-columns:minmax(0,1fr)}}
+label{font-weight:600;display:block;margin-bottom:6px}
+textarea{width:100%;min-height:150px;font-size:16px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);resize:vertical}
+select{min-height:48px;font-size:16px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);width:100%}
+.row{margin-bottom:16px}
+.foto{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:15px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.fbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);font-weight:700;cursor:pointer;margin:0}
+.foto input:focus-visible+.fbtn,.fbtn:focus-within{outline:3px solid #f5b13d;outline-offset:2px}
+#fotoBox{margin-top:10px;background:var(--card);border-radius:12px;padding:10px}
+#fotoImg{display:block;max-width:100%;max-height:360px;border-radius:8px;margin:0 auto 8px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.go{min-height:52px;padding:0 24px;border-radius:999px;border:0;background:var(--eso);color:#fff;font-weight:800;font-family:Nunito,sans-serif;font-size:18px;cursor:pointer}
+.go:disabled{opacity:.5;cursor:default}
+.sec{min-height:52px;padding:0 20px;border-radius:999px;border:2px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer}
+.hint{font-size:14px;color:var(--mute);margin-top:8px}
+.out{background:var(--card);border-radius:18px;padding:18px 20px;min-height:260px}
+.out .vacio{color:var(--mute)}
+.out h3{font-size:20px;margin-bottom:8px}
+.ver{background:var(--bg);border-radius:12px;padding:12px 14px;margin-bottom:10px;border-left:5px solid var(--eso)}
+.ver.C{border-color:var(--c4)}
+.ver .t{font-family:Nunito,sans-serif;font-weight:800;font-size:18px;line-height:1.25;margin:4px 0}
+.ver .m{font-size:14.5px;color:var(--mute)}
+.out ul{margin:6px 0 12px;padding-left:20px}
+.status{font-weight:600;color:var(--mute)}
+.err{color:var(--pri);font-weight:600}
+.num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-family:Nunito,sans-serif;font-weight:900;font-size:14px;margin-right:6px}
+.link{border:0;background:none;color:var(--eso);font-weight:600;text-decoration:underline;cursor:pointer;padding:8px 0;min-height:44px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--eso);background:var(--bg);font-weight:700;cursor:pointer;color:var(--eso)}
+.chips button.C{border-color:var(--c4);color:var(--c4)}
+.chips button[aria-pressed=true]{background:var(--eso);color:#fff}.chips button.C[aria-pressed=true]{background:var(--c4);color:#fff}
+.chips small{font-weight:600;opacity:.8;margin-left:4px}
+#guia textarea{min-height:170px;font-family:Nunito,sans-serif;font-weight:700;font-size:17px;background:var(--bg)}
+.gbox{background:var(--bg);border-radius:12px;padding:12px 14px;margin-top:10px;font-size:15.5px}
+.gbox h4{font-size:15px;margin-bottom:4px;font-family:Nunito,sans-serif}
+.gbox ul{margin:4px 0 0;padding-left:20px}
+.check{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:4px}
+.check label{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:0;cursor:pointer;min-height:32px}
+.check input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--eso)}
+.ia{margin-top:30px;border-top:2px dashed var(--line);padding-top:22px}
+.iacab{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px}
+.iacab h2{margin:0}
+.copiado{font-size:14px;color:var(--c4);font-weight:600;margin-left:8px}
+/* día a día */
+.sesion{display:flex;gap:6px;margin:8px 0 0}
+.seg{border:0;border-radius:12px;padding:12px 14px;text-align:left;cursor:pointer;color:#fff;display:flex;flex-direction:column;gap:2px;min-height:84px}
+.seg b{font-family:Nunito,sans-serif;font-size:18px;line-height:1.1}
+.seg span{font-size:13px;opacity:.9}
+.seg.s1{background:#c2601a}.seg.s2{background:#2a63b8}.seg.s3{background:#0e7c6b}.seg.s4{background:#6b4fb0}
+.seg[aria-pressed=false]{opacity:.55}
+.seg[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
+@media(max-width:700px){.sesion{flex-direction:column}.seg{flex:auto!important;min-height:0}}
+.segdet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;background:var(--card);border-radius:0 0 16px 16px;padding:16px;margin-bottom:30px}
+@media(max-width:900px){.segdet{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.segdet{grid-template-columns:minmax(0,1fr)}}
+.segdet h4{font-size:15px;margin-bottom:4px;font-family:Nunito,sans-serif}
+.segdet p{margin:0;font-size:15.5px}
+.segdet .fr{font-family:Nunito,sans-serif;font-weight:800;font-size:19px;line-height:1.2}
+.etsel{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.etsel button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700}
+.etsel button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sem{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:30px}
+@media(max-width:960px){.sem{grid-template-columns:minmax(0,1fr)}}
+.dia{background:var(--card);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;border-top:5px solid var(--eso)}
+.dia.C{border-color:var(--c4)}
+.dia .d{font-size:13px;color:var(--mute);font-weight:700}
+.dia b{font-family:Nunito,sans-serif;font-size:17px;line-height:1.15}
+.dia .act{font-family:Nunito,sans-serif;font-weight:800;font-size:16.5px;line-height:1.25;background:var(--bg);border-radius:10px;padding:10px}
+.dia details{margin-top:auto;font-size:14.5px}
+.dia summary{cursor:pointer;color:var(--eso);font-weight:600;min-height:36px;display:flex;align-items:center}
+.frases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:30px}
+@media(max-width:900px){.frases{grid-template-columns:minmax(0,1fr)}}
+.frase{border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.frase .no{padding:10px 14px;background:var(--old);color:var(--mute);text-decoration:line-through;font-size:15.5px}
+.frase .si{padding:12px 14px;font-family:Nunito,sans-serif;font-weight:800;font-size:18.5px;line-height:1.2}
+.frase .por{padding:0 14px 12px;font-size:14px;color:var(--mute)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-bottom:26px}
+@media(max-width:860px){.cols2{grid-template-columns:minmax(0,1fr)}}
+.cuad{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+.cuad th,.cuad td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.cuad th{background:var(--card);font-family:Nunito,sans-serif}
+.niv{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.niv span{font-size:13.5px;font-weight:600;background:var(--card);border-radius:999px;padding:3px 10px}
+ol.taller{margin:6px 0 0;padding-left:22px}ol.taller li{margin-bottom:8px}
+ol.taller b{font-family:Nunito,sans-serif}
+details.form{border:1px solid var(--line);border-radius:14px;padding:6px 16px 12px}
+details.form summary{font-family:Nunito,sans-serif;font-weight:800;font-size:19px;cursor:pointer;min-height:48px;display:flex;align-items:center}
+.small{font-size:13px;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:18px 0;font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Del libro al razonamiento</h1>
+<p>No hace falta cambiar de libro: cualquier problema sirve si se le añade una pregunta que obligue a decidir, comprobar y explicar. Así se trabajan cada día los criterios 3 (conjeturas) y 4 (pensamiento computacional).</p>
+<div class="tabs" role="tablist" id="tabs">
+<button role="tab" data-t="rutina" aria-selected="true">La rutina</button>
+<button role="tab" data-t="ejemplos" aria-selected="false">Antes y después</button>
+<button role="tab" data-t="prueba" aria-selected="false">Prueba con tu problema</button>
+<button role="tab" data-t="dia" aria-selected="false">En el día a día</button>
+</div>
+</div></header>
+
+<main><div class="w">
+
+<section class="pane on" id="rutina">
+<p class="idea">El problema del libro no se tira: se le añade una pregunta.</p>
+<p class="lead">El enunciado original pide calcular. La versión mejorada pide lo mismo y, además, que el alumnado decida si algo es cierto y lo explique.</p>
+<div class="ad">
+ <div class="box old"><h4>Así viene en el libro</h4><div class="t">«Luis tiene 24 cromos y los reparte a partes iguales entre 4 amigos. ¿Cuántos le tocan a cada uno?»</div><div class="m">Basta con dividir. No hay nada que decidir ni que explicar.</div></div>
+ <div class="arr" aria-hidden="true">→</div>
+ <div class="box new"><h4>Con una pregunta más</h4><div class="t">«… Ana dice que si Luis tuviera el doble de cromos, a cada amigo le tocaría el doble. ¿Tiene razón? ¿Pasa siempre? Explícalo.»</div><div class="m">Criterio 3.1. Hay que conjeturar, comprobar con otros números y dar una razón.</div></div>
+</div>
+
+<h2>Cuatro pasos, cinco minutos</h2>
+<p class="lead">Para preparar cualquier problema antes de clase.</p>
+<div class="pasos">
+ <div class="paso"><div class="n">1</div><h3>Resuélvelo tú</h3><p>Pregúntate: <b>¿hay algo que pensar o solo que operar?</b> Si solo hay que operar, todavía no sirve para evaluar los criterios 3 y 4.</p></div>
+ <div class="paso"><div class="n">2</div><h3>Elige un movimiento</h3><p>Añade <b>una</b> de las seis preguntas de abajo. Una basta; dos, como mucho.</p></div>
+ <div class="paso"><div class="n">3</div><h3>Ajústalo a la etapa</h3><p>Con ayuda y material en el 1.er ciclo; con razones desde el 2.º; con letras y casos generales en ESO.</p></div>
+ <div class="paso"><div class="n">4</div><h3>Decide qué mirar</h3><p>¿Qué respuesta muestra razonamiento? ¿Qué preguntarás si se bloquean, sin dar la solución?</p></div>
+</div>
+
+<h2>Seis movimientos</h2>
+<p class="lead">Los cuatro primeros evalúan conjeturas (C3); los dos últimos, pensamiento computacional (C4).</p>
+<div class="movs" id="movs"></div>
+</section>
+
+<section class="pane" id="ejemplos">
+<p class="idea">Seis problemas típicos de libro, uno por etapa y sentido.</p>
+<p class="lead">Cada uno muestra el enunciado original, la versión mejorada, qué mirar en las respuestas y qué preguntar si alguien se bloquea. Los problemas y sus mejoras son ejemplos de elaboración propia.</p>
+<div class="filtros" id="filtros"></div>
+<div class="ejs" id="ejs"></div>
+</section>
+
+<section class="pane" id="prueba">
+<p class="idea">Trae un problema de tu libro y mejóralo aquí mismo.</p>
+<p class="lead">El modo guiado funciona sin inteligencia artificial: tú eliges el movimiento y la página te propone la pregunta, qué mirar y cómo ayudar. Si además tienes cuenta de Claude, puedes pedirle tres propuestas más.</p>
+<div class="tool">
+ <div>
+  <div class="row"><label for="txt"><span class="num">1</span> Copia el enunciado del libro</label>
+  <textarea id="txt" placeholder="Por ejemplo: Una caja tiene 6 filas de 8 bombones. ¿Cuántos bombones hay?"></textarea>
+  <div class="foto" style="margin-top:8px"><label class="fbtn" for="foto">Subir una foto del problema</label><input type="file" id="foto" accept="image/*" class="vh"><button class="link" id="ejBtn" type="button">Usar un problema de ejemplo</button></div>
+  <div id="fotoBox" hidden><img id="fotoImg" alt="Foto del problema subida"><div class="btns"><button class="sec" id="leerBtn" type="button" hidden>Leer el texto de la foto con Claude</button><button class="link" id="quitarFoto" type="button">Quitar la foto</button></div><p class="small" id="fotoAviso"></p></div></div>
+  <div class="row"><label for="etapa"><span class="num">2</span> Elige la etapa</label><select id="etapa"></select></div>
+  <div class="row"><label><span class="num">3</span> Elige un movimiento</label><div class="chips" id="chips" role="group" aria-label="Movimientos"></div></div>
+ </div>
+ <div class="out" id="guia"><p class="vacio">Copia un enunciado y elige un movimiento: aquí aparecerá la pregunta que puedes añadir, adaptada a la etapa, con qué mirar en las respuestas y qué preguntar si se bloquean.</p></div>
+</div>
+
+<div class="ia">
+ <div class="iacab"><h2>¿Tienes Claude? Pide tres propuestas más</h2><span class="pill S" id="iaEstado">Opcional</span></div>
+ <p class="lead" id="aviso" style="margin-bottom:12px">Usa el enunciado, la foto y la etapa de arriba. La primera vez se te pedirá permiso para usar Claude con tu cuenta.</p>
+ <div class="tool">
+  <div>
+   <div class="btns"><button class="go" id="goBtn">Pedir propuestas a Claude</button><button class="sec" id="stopBtn" hidden>Parar</button></div>
+  </div>
+  <div class="out" id="out"><p class="vacio">Aquí aparecerán tres versiones del problema, qué mirar en las respuestas y las preguntas para desbloquear.</p></div>
+ </div>
+</div>
+</section>
+
+<section class="pane" id="dia">
+<p class="idea">No es una clase especial: es la clase de siempre, con el libro, y cuatro momentos.</p>
+<p class="lead">Pulsa cada momento de una sesión de 55 minutos para ver qué hace el docente, qué hace el alumnado, la frase clave y qué evidencia te llevas para evaluar.</p>
+<div class="sesion" id="sesion"></div>
+<div class="segdet" id="segdet"></div>
+
+<h2>La rutina de arranque, para toda la semana</h2>
+<p class="lead">Diez minutos al empezar, antes del libro. Cada día un formato; elige la etapa y tendrás la actividad lista para la pizarra.</p>
+<div class="etsel" id="etsel" role="group" aria-label="Etapa"></div>
+<div class="sem" id="sem"></div>
+
+<h2>Cambia una frase y cambia la clase</h2>
+<p class="lead">Lo que más influye en que el alumnado razone son las preguntas que oye cada día. Seis cambios pequeños:</p>
+<div class="frases" id="frases"></div>
+
+<div class="cols2">
+ <div><h2>El cuaderno de tres columnas</h2><p class="lead" style="margin-bottom:6px">Para el problema del libro de cada día. Hace visible el razonamiento y es tu evidencia para evaluar.</p>
+  <table class="cuad"><tr><th>Lo que creo</th><th>Cómo lo compruebo</th><th>Por qué pasa</th></tr>
+  <tr><td>«Par + par da par»</td><td>4 + 6 = 10<br>8 + 12 = 20</td><td>«Si los pongo en parejas, no sobra ninguno»</td></tr></table>
+  <p class="small" style="margin-top:8px">En la tercera columna se ve el nivel: vacía, «porque sí», ejemplos o una razón que vale para todos.</p>
+ </div>
+ <div><h2>Evaluar sin agobio</h2><p class="lead" style="margin-bottom:6px">Cada día, solo cuatro o cinco alumnos. En tres o cuatro semanas tienes a todo el grupo.</p>
+  <p style="margin:0 0 4px;font-size:16px">Durante el trabajo en parejas, anota para cada uno:</p>
+  <div class="niv"><span>0 · Sin razones</span><span>1 · Un ejemplo</span><span>2 · Varios ejemplos</span><span>3 · Ejemplo que explica</span><span>4 · Razón general</span></div>
+  <div class="niv"><span>Ayuda: mucha</span><span>alguna</span><span>ninguna</span></div>
+  <p style="margin:8px 0 10px;font-size:16px">El nivel dice <b>qué</b> razonamiento hay; la ayuda, <b>cómo</b>, que es lo que separa los niveles de la rúbrica oficial.</p>
+  <div class="btns"><button class="sec" id="copReg" type="button">Copiar la plantilla de registro</button><span class="copiado" id="copRegOk" aria-live="polite"></span></div>
+ </div>
+</div>
+
+<details class="form"><summary>Para el formador: taller de 45 minutos con el claustro</summary>
+ <ol class="taller">
+  <li><b>5 min.</b> Cada docente trae su libro y elige un problema que vaya a usar esta semana.</li>
+  <li><b>10 min.</b> Se muestra un «antes y después» y se repasan los seis movimientos.</li>
+  <li><b>15 min.</b> En parejas, cada uno transforma su problema con el modo guiado de «Prueba con tu problema».</li>
+  <li><b>10 min.</b> Cada pareja resuelve el problema transformado de otra, como lo haría el alumnado, y comenta qué razonamiento les ha pedido.</li>
+  <li><b>5 min.</b> Compromiso: usarlo en clase y traer tres respuestas reales a la siguiente reunión.</li>
+ </ol>
+ <p class="small">En la siguiente reunión se clasifican esas respuestas con los niveles 0-4: es la mejor forma de que se entienda la evaluación.</p>
+</details>
+</section>
+
+</div></main>
+<footer><div class="w">Criterios de referencia: 3.1, 3.2, 4.1 y 4.2 del currículo de Matemáticas de Canarias (Primaria, Anexo 2; ESO, Decreto 30/2023). Los ejemplos, la rutina y las propuestas de aula son de elaboración propia.</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MOV=[
+ ['¿Tiene razón?','3.1','Un personaje afirma algo sobre el problema. El alumnado decide si es verdad y por qué.','«Ana dice que… ¿Tiene razón? Explícalo.»',''],
+ ['¿Siempre, a veces o nunca?','3.1','Una afirmación general relacionada con el problema. Hay que buscar ejemplos y contraejemplos.','«Si…, entonces… ¿Siempre, a veces o nunca?»',''],
+ ['¿Y si…?','3.2','Se cambia un dato o una condición y se anticipa qué pasará antes de calcular.','«¿Y si fueran 25 en lugar de 24? ¿Qué cambia?»',''],
+ ['¿Pasa con todos?','3.1','Se busca una regla a partir de varios casos y se intenta explicar por qué funciona.','«Busca otros números que cumplan… ¿Qué tienen en común?»',''],
+ ['Predice antes de calcular','4.1','Se pide una predicción razonada que luego se comprueba con el cálculo o con una herramienta.','«Sin calcularlo, ¿qué saldrá en el paso 50? Luego compruébalo.»','C'],
+ ['Escribe los pasos','4.1 · 4.2','Se convierte la resolución en instrucciones que otra persona o un programa pueda seguir.','«Escribe las instrucciones para que un robot lo resuelva con cualquier número.»','C']
+];
+$('movs').innerHTML=MOV.map(([n,c,d,e,k])=>`<div class="mov ${k}"><span class="k">Criterio ${c}</span><b>${n}</b><p>${d}</p><i>${e}</i></div>`).join('');
+
+const EJ=[
+ {et:'1.er ciclo',c:'P',sen:'Sentido numérico',mov:'¿Tiene razón?',crit:'3.1',
+  a:'«En el autobús van 8 niños. Suben 5. ¿Cuántos niños van ahora?»',
+  b:'«… Después bajan 5 niños. Marta dice que ahora van los mismos que al principio. ¿Tiene razón? Compruébalo con fichas. ¿Pasaría lo mismo si subieran y bajaran 3?»',
+  mirar:'Que lo compruebe con material y lo cuente. Basta con uno o varios ejemplos: en este ciclo el criterio pide comunicar, no argumentar.',
+  bloq:'«Pon las 8 fichas. Ahora sube 5. ¿Y si bajan 5?» «¿Con otro número pasa lo mismo?»'},
+ {et:'2.º ciclo',c:'P',sen:'Sentido de la medida',mov:'¿Siempre, a veces o nunca?',crit:'3.1',
+  a:'«Calcula el perímetro de un rectángulo de 6 cm por 4 cm.»',
+  b:'«… Pablo dice que dos rectángulos con el mismo perímetro tienen siempre la misma área. ¿Siempre, a veces o nunca? Investígalo en papel cuadriculado.»',
+  mirar:'Que encuentre un contraejemplo (6 × 4 y 5 × 5 tienen perímetro 20 y áreas 24 y 25) y lo use para rebatir a Pablo.',
+  bloq:'«Dibuja otro rectángulo con perímetro 20. Cuenta los cuadritos de dentro.»'},
+ {et:'3.er ciclo',c:'P',sen:'Sentido numérico',mov:'¿Pasa con todos?',crit:'3.1',
+  a:'«Un paquete tiene 12 yogures. ¿Cuántos yogures hay en 15 paquetes?»',
+  b:'«Sin calcular: ¿hay más yogures en 15 paquetes de 12 o en 12 paquetes de 15? Explícalo con un dibujo. ¿Pasa con cualquier par de números?»',
+  mirar:'Que pase del cálculo a la razón: una disposición rectangular vista de las dos formas (ejemplo que explica la propiedad conmutativa).',
+  bloq:'«Dibuja los yogures en filas. ¿Qué pasa si giras el dibujo?»'},
+ {et:'1.º-2.º ESO',c:'E',sen:'Sentido algebraico',mov:'Predice antes de calcular',crit:'3.1 · 4.1',
+  a:'«Calcula los cinco primeros términos de la sucesión aₙ = 3n + 1.»',
+  b:'«Con palillos se hacen cuadrados en fila: 4, 7, 10… palillos. ¿Cuántos harán falta para 50 cuadrados? Predícelo, compruébalo con una hoja de cálculo y explica tu fórmula a partir del dibujo.»',
+  mirar:'Que la fórmula salga del dibujo (1 palillo inicial + 3 por cada cuadrado) y no solo de la tabla, y que compruebe la predicción.',
+  bloq:'«¿Cuántos palillos añades con cada cuadrado nuevo? ¿Y el primero?»'},
+ {et:'3.º ESO',c:'E',sen:'Sentido estocástico',mov:'¿Y si…?',crit:'3.2',
+  a:'«Calcula la media de las notas 4, 6, 7, 8 y 5.»',
+  b:'«¿Qué le pasa a la media si a todos se les sube un punto? ¿Y si solo se le sube a uno? ¿Y si se multiplican todas por 2? Formula una regla para cada caso y explica por qué se cumple con cualquier conjunto de notas.»',
+  mirar:'Que generalice con letras: (x₁+1 + … + xₙ+1)/n = media + 1, y no se quede en comprobarlo con estas cinco notas.',
+  bloq:'«Prueba con solo dos notas. ¿Qué pasa con la suma? ¿Y al dividir?»'},
+ {et:'4.º ESO',c:'E',sen:'Sentido espacial',mov:'¿Pasa con todos? · Escribe los pasos',crit:'3.1 · 4.2',
+  a:'«Calcula la suma de los ángulos interiores de un hexágono.»',
+  b:'«Investiga en GeoGebra la suma de los ángulos de polígonos de 3 a 8 lados. Formula una regla, explica por qué funciona dividiendo en triángulos y crea una fórmula en una hoja de cálculo para cualquier número de lados. ¿Vale también para polígonos cóncavos?»',
+  mirar:'Que justifique la regla (n − 2)·180° con la triangulación, no solo con la tabla de GeoGebra, y que ponga a prueba el caso cóncavo.',
+  bloq:'«¿En cuántos triángulos puedes dividir el polígono desde un solo vértice?»'}
+];
+let filtro='Todas';
+const ETS=['Todas',...EJ.map(e=>e.et)];
+function drawEj(){
+ $('filtros').innerHTML=ETS.map(e=>`<button aria-pressed="${e===filtro}" data-f="${esc(e)}">${esc(e)}</button>`).join('');
+ $('ejs').innerHTML=EJ.filter(e=>filtro==='Todas'||e.et===filtro).map(e=>`<article class="ej">
+  <div class="cab"><span class="pill ${e.c}">${esc(e.et)}</span><span class="pill S">${esc(e.sen)}</span><span class="pill ${/4\./.test(e.crit)?'C':'S'}">Criterio ${esc(e.crit)}</span><span class="pill S">Movimiento: ${esc(e.mov)}</span></div>
+  <div class="ad"><div class="box old"><h4>Así viene en el libro</h4><div class="t">${esc(e.a)}</div></div><div class="arr" aria-hidden="true">→</div><div class="box new ${e.c}"><h4>Mejorado</h4><div class="t">${esc(e.b)}</div></div></div>
+  <div class="det"><div><h4>Qué mirar en las respuestas</h4>${esc(e.mirar)}</div><div><h4>Si se bloquean</h4>${esc(e.bloq)}</div><div><h4>Para cerrar</h4>«¿Qué hemos descubierto? ¿Cómo estamos seguros de que pasa siempre?»</div></div>
+ </article>`).join('');
+}
+$('filtros').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filtro=b.dataset.f;drawEj()}});
+
+const ETAPAS={
+ '1.er ciclo de Primaria':'C3: «Realizar conjeturas matemáticas sencillas de forma guiada», con materiales manipulativos, representaciones gráficas o calculadora; comunicarlas de forma verbal, manipulativa o gráfica (no se pide argumentar). C4: describir rutinas paso a paso, identificar patrones y reorganizar algoritmos sencillos, de forma guiada. Esperable: comprobar con uno o varios ejemplos y contarlo.',
+ '2.º ciclo de Primaria':'C3: «Analizar conjeturas … de forma pautada» y «comunicarlas y argumentarlas». C4: automatizar rutinas, «predicciones razonadas, comprobando la validez», modificar algoritmos dados. Esperable: varios ejemplos y primeros intentos de explicar por qué.',
+ '3.er ciclo de Primaria':'C3: «Formular conjeturas», investigar patrones con material o herramientas digitales, argumentarlas. 3.2: plantear problemas. C4: modelizar rutinas, predicciones razonadas, «crear algoritmos sencillos», pequeñas investigaciones. Esperable: un ejemplo que explica (con material o dibujo) por qué pasa siempre.',
+ '1.º o 2.º de ESO':'C3: «Formular y comprobar conjeturas sencillas de forma guiada», «comprobando hipótesis mediante la experimentación y la indagación», en situaciones conocidas. 3.2: plantear variantes y estudiar casos particulares. C4: identificar o reconocer las partes de un problema, interpretar (y en 2.º modificar) algoritmos y aplicaciones sencillas. Esperable: del ejemplo que explica al primer argumento con letras.',
+ '3.º de ESO':'C3: igual que 1.º-2.º pero en situaciones «tanto conocidas como abstractas», analizando patrones; 3.2: generalizar. C4: descomponer un problema, interpretar y modificar algoritmos. Esperable: argumento general con letras y uso de contraejemplos.',
+ '4.º de ESO':'C3: «Formular, comprobar e investigar conjeturas», sobre todo geométricas; 3.2: crear variantes generalizando. C4: descomponer, investigar y generalizar patrones; crear y evaluar algoritmos. Esperable: argumento general, casos límite y contraejemplos.'
+};
+$('etapa').innerHTML=Object.keys(ETAPAS).map(k=>`<option>${esc(k)}</option>`).join('');
+
+let st={tab:'rutina',txt:'',etapa:Object.keys(ETAPAS)[0],res:null};
+function setTab(t){st.tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===t))}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)setTab(b.dataset.t)});
+$('txt').addEventListener('input',e=>{st.txt=e.target.value});
+$('etapa').addEventListener('change',e=>{st.etapa=e.target.value});
+
+function drawRes(r){
+ const o=$('out');
+ if(!r){return}
+ const vs=Array.isArray(r.versiones)?r.versiones:[];
+ o.innerHTML=`${r.diagnostico?`<h3>Qué pide ahora</h3><p style="margin:0 0 14px">${esc(r.diagnostico)}</p>`:''}
+ <h3>Tres versiones</h3>${vs.map(v=>`<div class="ver ${/^4/.test(String(v.criterio))?'C':''}"><span class="pill ${/^4/.test(String(v.criterio))?'C':'E'}">${esc(v.movimiento)} · criterio ${esc(v.criterio)}</span><div class="t">${esc(v.enunciado)}</div><div class="m"><b>Qué mirar:</b> ${esc(v.que_mirar)}</div></div>`).join('')}
+ ${Array.isArray(r.si_se_bloquean)&&r.si_se_bloquean.length?`<h3>Si se bloquean</h3><ul>${r.si_se_bloquean.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+ ${r.cierre?`<h3>Pregunta de cierre</h3><p style="margin:0">${esc(r.cierre)}</p>`:''}
+ <p class="small" style="margin-top:12px">Propuesta generada por Claude: revísala antes de llevarla al aula.</p>`;
+}
+
+/* ===== Día a día ===== */
+const SES=[
+ {n:'Arranque',min:10,c:'s1',doc:'Escribe en la pizarra la rutina del día y no corrige: recoge opiniones.',alu:'Decide, apuesta o se coloca en una esquina del aula. Tiene que dar una razón.',fr:'«¿Quién piensa distinto? ¿Por qué?»',ev:'Quién da razones y quién solo dice «sí» o «no».'},
+ {n:'El problema del libro',min:20,c:'s2',doc:'Propone el problema que tocaba, con una pregunta añadida. Circula y pregunta sin dar la solución.',alu:'Trabaja en parejas y rellena el cuaderno de tres columnas.',fr:'«¿Cómo lo sabes?»',ev:'La tercera columna del cuaderno de cuatro o cinco alumnos.'},
+ {n:'Puesta en común',min:15,c:'s3',doc:'Elige dos o tres producciones distintas y las ordena de menos a más general: un ejemplo, varios, una razón.',alu:'Compara las explicaciones y decide cuál convence más.',fr:'«¿Qué tienen en común estas dos explicaciones? ¿Cuál vale para todos los números?»',ev:'Quién acepta un contraejemplo y quién cambia de opinión con argumentos.'},
+ {n:'Cierre',min:10,c:'s4',doc:'Escribe la conclusión con las palabras del alumnado y deja una pregunta abierta para mañana.',alu:'Copia la conclusión y escribe qué ha aprendido y qué duda le queda.',fr:'«¿Estamos seguros de que pasa siempre? ¿Qué pregunta nos queda?»',ev:'Lo que escriben en el cierre: muestra si distinguen comprobar de explicar.'}
+];
+let segSel=0;
+function drawSes(){
+ $('sesion').innerHTML=SES.map((s,i)=>`<button type="button" class="seg ${s.c}" style="flex:${s.min}" aria-pressed="${i===segSel}" data-s="${i}"><b>${esc(s.n)}</b><span>${s.min} min</span></button>`).join('');
+ const s=SES[segSel];
+ $('segdet').innerHTML=`<div><h4>Qué hace el docente</h4><p>${esc(s.doc)}</p></div><div><h4>Qué hace el alumnado</h4><p>${esc(s.alu)}</p></div><div><h4>La frase clave</h4><p class="fr">${esc(s.fr)}</p></div><div><h4>Evidencia para evaluar</h4><p>${esc(s.ev)}</p></div>`;
+}
+$('sesion').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){segSel=+b.dataset.s;drawSes()}});
+const DIAS=['Lunes · C3','Martes · C4','Miércoles · C3','Jueves · C3 (3.2)','Viernes · C4'];
+const FMT=['¿Siempre, a veces o nunca?','Predice y comprueba','¿Dónde está el fallo?','¿Y si…?','Escribe los pasos'];
+const SEMANA={
+ '1.er ciclo':[
+  ['«Si sumo dos números, el resultado es más grande que los dos.»','A veces: con 0 no se cumple (5 + 0 = 5). Que lo comprueben con regletas o fichas.'],
+  ['Serie de ositos: rojo, azul, rojo, azul… «¿De qué color será el osito 10?»','Azul. Primero apuestan; después lo comprueban colocando los ositos.'],
+  ['«Leo dice que 7 ositos se reparten entre dos sin que sobre: 3 para uno y 4 para otro.»','El fallo: no son partes iguales. Al repartir 7 entre dos siempre sobra 1.'],
+  ['Problema de ayer: «Hay 8 niños y llegan 3». ¿Y si llegaran 4?','Hay uno más que ayer (12). Que lo anticipen antes de contar.'],
+  ['Tarjetas desordenadas con los pasos para repartir galletas entre dos, una a una.','Que las ordenen y prueben el orden con galletas o fichas.']],
+ '2.º y 3.er ciclo':[
+  ['«Al multiplicar dos números, el resultado es mayor que los dos.»','A veces: falla con 1 y con 0 (7 × 1 = 7; 7 × 0 = 0). En el 3.er ciclo, también con decimales menores que 1.'],
+  ['«4, 8, 12, 16… ¿Estará el 100 en esta serie? ¿Y el 102?»','El 100 sí (25 × 4); el 102 no, porque al dividir entre 4 sobran 2. Que lo predigan antes de comprobarlo.'],
+  ['«Para multiplicar por 10 se añade un cero: 2,5 × 10 = 2,50.»','El fallo: 2,50 vale lo mismo que 2,5. El resultado es 25: cada cifra pasa a valer diez veces más.'],
+  ['Problema de ayer: «24 alumnos en grupos de 4 son 6 grupos». ¿Y si los grupos fueran de 5?','Salen 4 grupos y sobran 4 alumnos. ¿Con qué tamaños de grupo no sobra nadie? (divisores de 24).'],
+  ['Escribe instrucciones para que otro grupo dibuje, sin verlo, un cuadrado de 3 cm de lado.','Otro grupo las sigue al pie de la letra; si el dibujo no sale, se corrigen los pasos.']],
+ 'ESO':[
+  ['«El cuadrado de un número es mayor que el número.»','A veces: falla entre 0 y 1 (0,5² = 0,25) y con 0 y 1. Buscar contraejemplos y describir exactamente cuándo falla.'],
+  ['«¿En qué cifra termina 7²⁰?»','Las últimas cifras de las potencias de 7 siguen el ciclo 7, 9, 3, 1; como 20 es múltiplo de 4, termina en 1.'],
+  ['«(a + b)² = a² + b²; por ejemplo, (3 + 0)² = 9 = 3² + 0².»','El fallo: un caso que funciona no prueba la regla. Con a = 1 y b = 2 sale 9 ≠ 5. Falta 2ab.'],
+  ['Problema de ayer: área de un rectángulo de 6 × 4. ¿Y si se duplican los dos lados? ¿Y si solo uno?','Duplicando los dos, el área se multiplica por 4; duplicando uno, por 2. Generalizar a k veces.'],
+  ['Escribe los pasos para saber si un número es múltiplo de 3 sin dividir.','Sumar las cifras y repetir hasta tener una cifra: múltiplo de 3 si sale 3, 6 o 9. Probarlo con varios números.']]
+};
+let etDia='1.er ciclo';
+function drawSem(){
+ $('etsel').innerHTML=Object.keys(SEMANA).map(k=>`<button type="button" data-e="${esc(k)}" aria-pressed="${k===etDia}">${esc(k)}</button>`).join('');
+ $('sem').innerHTML=SEMANA[etDia].map(([a,s],i)=>`<div class="dia ${i===1||i===4?'C':''}"><span class="d">${DIAS[i]}</span><b>${FMT[i]}</b><div class="act">${esc(a)}</div><details><summary>Para el docente</summary>${esc(s)}</details></div>`).join('');
+}
+$('etsel').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b){etDia=b.dataset.e;drawSem()}});
+const FR=[
+ ['¿Está bien?','¿Cómo lo sabes?','Pide una razón, también cuando la respuesta es correcta.'],
+ ['Muy bien.','¿Alguien lo ha pensado de otra forma?','Abre la puerta a comparar estrategias en vez de cerrar la conversación.'],
+ ['No, eso está mal.','¿Con qué números funciona lo que dices?','Convierte el error en una conjetura que se puede poner a prueba.'],
+ ['Fíjate, se hace así.','Prueba con un número más pequeño.','Ayuda sin dar la solución.'],
+ ['¿Lo han entendido?','Explícaselo a tu compañero con tus palabras.','Comprueba la comprensión haciendo hablar al alumnado.'],
+ ['Ya lo hemos comprobado con tres ejemplos.','¿Pasará siempre? ¿Cómo podemos estar seguros?','Es el paso de comprobar a justificar: el corazón de «razonamiento y prueba».']
+];
+$('frases').innerHTML=FR.map(([n,s,p])=>`<div class="frase"><div class="no">${esc(n)}</div><div class="si">${esc(s)}</div><div class="por">${esc(p)}</div></div>`).join('');
+$('copReg').addEventListener('click',async()=>{
+ const t='REGISTRO DE RAZONAMIENTO\nAlumno/a\tFecha\tTarea\tNivel (0-4)\tAyuda (mucha/alguna/ninguna)\tObservación\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\t\nNiveles: 0 sin razones · 1 un ejemplo · 2 varios ejemplos · 3 ejemplo que explica · 4 razón general';
+ try{await navigator.clipboard.writeText(t);$('copRegOk').textContent='Copiada. Pégala en una hoja de cálculo o en un documento.'}catch(e){$('copRegOk').textContent='No se ha podido copiar.'}
+});
+drawSes();drawSem();
+
+/* ===== Modo guiado (sin IA) ===== */
+const grupo=()=>{const i=Object.keys(ETAPAS).indexOf($('etapa').value);return i<=0?'P1':i<=2?'P23':'ESO'};
+const GM={
+ razon:{n:'¿Tiene razón?',c:'3.1',
+  q:{P1:'Marta dice que… ¿Tiene razón? Compruébalo con material y cuéntaselo a tu compañero o compañera.',P23:'Marta dice que… ¿Tiene razón? Explica por qué con un dibujo o con material.',ESO:'Marta afirma que… ¿Es cierto siempre? Justifícalo y, si no lo es, da un contraejemplo.'},
+  tip:'Completa los puntos suspensivos con una afirmación sobre el problema que pueda ser verdadera o falsa. Ideas: «con el doble de…, el resultado sería el doble», «da igual el orden», «siempre sale par».',
+  mirar:{P1:'Que lo compruebe con material y diga si es verdad. Basta con uno o varios ejemplos contados en voz alta.',P23:'Que no se quede en un ejemplo: que busque varios casos y dé una razón («porque…»), aunque sea con un dibujo.',ESO:'Que distinga comprobar de justificar: varios casos no bastan; se espera un argumento general o un contraejemplo.'},
+  bloq:['¿Qué tendría que pasar para que Marta tuviera razón?','Pruébalo con un número pequeño.','¿Puedes encontrar un caso en el que no se cumpla?']},
+ siempre:{n:'¿Siempre, a veces o nunca?',c:'3.1',
+  q:{P1:'¿Pasa siempre que…? Prueben con otros números y cuenten lo que descubren.',P23:'«…» ¿Siempre, a veces o nunca? Busca ejemplos y explica tu respuesta.',ESO:'«…» ¿Siempre, a veces o nunca? Si es «a veces», describe exactamente cuándo y por qué.'},
+  tip:'Escribe una afirmación general relacionada con el problema. Las mejores son las que a veces se cumplen y a veces no.',
+  mirar:{P1:'Que pruebe con más de un caso antes de responder.',P23:'Que use ejemplos y, si encuentra uno que falla, entienda que ya no es «siempre».',ESO:'Que caracterice los casos («cuando el número es par…») y lo justifique.'},
+  bloq:['Busca un ejemplo en el que sí pase.','¿Y uno en el que no pase?','¿Qué tienen en común los casos en que pasa?']},
+ ysi:{n:'¿Y si…?',c:'3.2',
+  q:{P1:'¿Y si en lugar de N fueran M? ¿Qué cambia? Compruébalo con material.',P23:'¿Y si en lugar de N fuera M? Piensa qué cambia antes de calcularlo y explica por qué.',ESO:'¿Y si en lugar de N fuera cualquier número n? ¿Cómo cambia la respuesta? ¿Hay casos especiales?'},
+  tip:'Cambia un dato del problema. Un cambio pequeño (de par a impar, de exacto a «sobra uno») suele dar más que pensar que uno grande.',
+  mirar:{P1:'Que anticipe algo antes de contar y luego lo compruebe.',P23:'Que relacione el cambio del dato con el cambio del resultado («si hay uno más, entonces…»).',ESO:'Que generalice el cambio y detecte los casos particulares.'},
+  bloq:['¿Qué parte del problema cambia y cuál se queda igual?','Resuélvelo con el dato nuevo y compara.','¿Y si el cambio fuera más grande?']},
+ todos:{n:'¿Pasa con todos?',c:'3.1',
+  q:{P1:'Busca otros números con los que pase lo mismo. ¿Cuáles has encontrado?',P23:'Busca otros números con los que pase lo mismo. ¿Qué tienen en común? ¿Por qué crees que pasa?',ESO:'Encuentra todos los casos en que ocurre lo mismo, formula una regla general y explica por qué funciona.'},
+  tip:'Funciona bien cuando la solución tiene alguna propiedad: no sobra nada, sale un número redondo, las piezas encajan…',
+  mirar:{P1:'Que encuentre varios casos y los ordene (en fila, en una tabla).',P23:'Que vea el patrón y empiece a explicarlo con material o con un dibujo.',ESO:'Que la regla salga de la estructura del problema y no solo de una tabla.'},
+  bloq:['Ordena los casos en una tabla.','¿Qué se repite?','Haz un dibujo del caso más pequeño.']},
+ predice:{n:'Predice antes de calcular',c:'4.1',C:1,
+  q:{P1:'¿Qué crees que saldrá? Dilo antes de calcular y luego compruébalo.',P23:'Sin calcularlo, ¿qué pasaría en el caso número 20? Explica cómo lo has pensado y luego compruébalo.',ESO:'Predice el resultado para el caso 100 sin calcular todos los anteriores. Compruébalo con una hoja de cálculo.'},
+  tip:'Necesita algo que se repita o que crezca: un reparto uno a uno, una serie, un patrón de figuras.',
+  mirar:{P1:'Que haga una predicción, aunque falle, y la compare con el resultado.',P23:'Que la predicción sea razonada («va de 3 en 3, así que…») y la compruebe.',ESO:'Que use una regla o una fórmula para predecir y la valide con la herramienta.'},
+  bloq:['¿Qué pasa en los tres primeros casos?','¿Cuánto cambia de un caso al siguiente?','¿Puedes saltar al caso 10 sin hacer todos?']},
+ pasos:{n:'Escribe los pasos',c:'4.1 · 4.2',C:1,
+  q:{P1:'Ordena las tarjetas con los pasos para resolver el problema. ¿Qué pasa si cambias el orden?',P23:'Escribe los pasos para que otro grupo resuelva el problema sin ayuda. ¿Sirven si cambian los números?',ESO:'Escribe un algoritmo (o una fórmula en la hoja de cálculo) que resuelva el problema para cualquier dato. ¿En qué casos falla?'},
+  tip:'En el 1.er ciclo, prepara tú las tarjetas desordenadas. Desde el 2.º ciclo, que otro grupo siga los pasos escritos al pie de la letra.',
+  mirar:{P1:'Que ordene los pasos y vea cuándo el orden importa.',P23:'Que los pasos estén completos y funcionen con otros números (otro grupo los prueba).',ESO:'Que el algoritmo sea general, lo pruebe con casos límite y corrija los fallos.'},
+  bloq:['¿Qué haces primero?','Dale tus pasos a otro grupo: ¿llegan a la misma respuesta?','¿Qué pasa con un número muy grande o con 0?']}
+};
+const CHECK=['El alumnado tiene que decidir algo, no solo operar.','Se puede comprobar con ejemplos, material o una herramienta.','Pide un porqué (desde el 2.º ciclo).','El lenguaje y el material encajan con la etapa.','Sé qué respuesta mostraría razonamiento.'];
+st.mov='';st.ver='';st.chk=[];
+$('chips').innerHTML=Object.entries(GM).map(([k,m])=>`<button type="button" class="${m.C?'C':''}" data-m="${k}" aria-pressed="false">${esc(m.n)}<small>${esc(m.c)}</small></button>`).join('');
+function pregunta(m){
+ let q=m.q[grupo()];
+ if(q.includes('N')&&/en lugar de N/.test(q)){
+  const num=($('txt').value.match(/\d+/)||[])[0];
+  q=num?q.replace('N',num).replace('M',String(+num+1)):q.replace('en lugar de N fueran M','con otro dato').replace('en lugar de N fuera M','con otro dato').replace('en lugar de N fuera','en lugar del dato fuera');
+ }
+ return q;
+}
+function genVer(){const m=GM[st.mov];const t=$('txt').value.trim()||'(enunciado del libro)';st.ver=t+'\n\n'+pregunta(m);st.chk=[]}
+function drawGuia(){
+ document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===st.mov));
+ const m=GM[st.mov];if(!m)return;const g=grupo();
+ $('guia').innerHTML=`<span class="pill ${m.C?'C':'E'}">${esc(m.n)} · criterio ${esc(m.c)} · ${esc($('etapa').value)}</span>
+ <h3 style="margin:10px 0 6px">Tu versión mejorada</h3>
+ <textarea id="ver" aria-label="Versión mejorada del problema">${esc(st.ver)}</textarea>
+ <p class="small" style="margin:4px 0 0">Edítala a tu gusto. ${esc(m.tip)}</p>
+ <div class="gbox"><h4>Qué mirar en las respuestas</h4>${esc(m.mirar[g])}</div>
+ <div class="gbox"><h4>Si se bloquean, sin dar la solución</h4><ul>${m.bloq.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+ <div class="gbox"><h4>¿Tu versión cumple?</h4><ul class="check">${CHECK.map((c,i)=>`<li><label><input type="checkbox" data-c="${i}" ${st.chk[i]?'checked':''}>${esc(c)}</label></li>`).join('')}</ul></div>
+ <div class="btns" style="margin-top:12px"><button class="go" id="copiar" type="button">Copiar la ficha</button><span class="copiado" id="copiado" aria-live="polite"></span></div>`;
+}
+function ficha(){const m=GM[st.mov];const g=grupo();return `PROBLEMA MEJORADO · ${$('etapa').value}\nMovimiento: ${m.n} (criterio ${m.c})\n\nVersión para el alumnado:\n${$('ver').value}\n\nQué mirar en las respuestas:\n${m.mirar[g]}\n\nSi se bloquean:\n${m.bloq.map(x=>'- '+x).join('\n')}\n\nEnunciado original del libro:\n${$('txt').value.trim()}`}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;st.mov=b.dataset.m;genVer();drawGuia()});
+$('etapa').addEventListener('change',()=>{if(st.mov){genVer();drawGuia()}});
+$('ejBtn').addEventListener('click',()=>{$('txt').value='Una caja tiene 6 filas de 8 bombones. ¿Cuántos bombones hay en la caja?';st.txt=$('txt').value;if(st.mov){genVer();drawGuia()}});
+$('guia').addEventListener('input',e=>{if(e.target.id==='ver')st.ver=e.target.value});
+$('guia').addEventListener('change',e=>{if(e.target.dataset.c!=null)st.chk[+e.target.dataset.c]=e.target.checked});
+$('guia').addEventListener('click',async e=>{if(e.target.id!=='copiar')return;try{await navigator.clipboard.writeText(ficha());$('copiado').textContent='Copiada. Pégala en tu programación o en un documento.'}catch(err){$('copiado').textContent='No se ha podido copiar: selecciona el texto y cópialo a mano.'}});
+
+let sample=null,ctl=null,foto=null,fotoUrl='',imgOK=false;
+function fotoInfo(){
+ $('leerBtn').hidden=!(foto&&sample&&imgOK);
+ $('fotoAviso').textContent=!foto?'':(sample&&imgOK)?'Claude puede leer el texto de la foto y copiarlo en el cuadro, o usarla directamente al pedir propuestas.':'Copia el enunciado mirando la foto. En el móvil, la tableta o el Mac puedes mantener pulsado el texto de la foto para copiarlo y pegarlo arriba.';
+}
+$('foto').addEventListener('change',e=>{
+ foto=e.target.files?.[0]||null;
+ if(fotoUrl)URL.revokeObjectURL(fotoUrl);fotoUrl=foto?URL.createObjectURL(foto):'';
+ $('fotoImg').src=fotoUrl;$('fotoBox').hidden=!foto;fotoInfo();
+});
+$('quitarFoto').addEventListener('click',()=>{foto=null;$('foto').value='';if(fotoUrl)URL.revokeObjectURL(fotoUrl);fotoUrl='';$('fotoBox').hidden=true;fotoInfo()});
+$('leerBtn').addEventListener('click',async()=>{
+ if(!sample||!foto)return;
+ $('leerBtn').disabled=true;$('fotoAviso').textContent='Leyendo la foto…';
+ try{
+  const {text}=await sample('La imagen adjunta es una foto de una página de un libro de texto de Matemáticas. Transcribe literalmente el enunciado del primer problema que aparezca (o del que esté señalado), con sus datos y su pregunta. Responde solo con el texto del enunciado, sin comentarios.',{images:[foto],modelTier:'quick'});
+  $('txt').value=text.trim();st.txt=$('txt').value;if(st.mov){genVer();drawGuia()}
+  $('fotoAviso').textContent='Texto copiado en el cuadro. Revísalo por si hay algún error de lectura.';
+ }catch(e){$('fotoAviso').textContent=MSG[e?.code]||'No se ha podido leer la foto. Copia el enunciado a mano.';if(e?.code==='not_granted'||e?.code==='sampling_disabled'){sample=null;fotoInfo()}}
+ finally{$('leerBtn').disabled=false}
+});
+async function initSample(){
+ try{sample=await window.claude?.use?.('sample')}catch(e){sample=null}
+ if(!sample){$('goBtn').disabled=true;$('iaEstado').textContent='No disponible aquí';$('aviso').textContent='Esta parte necesita abrir la página en claude.ai con una cuenta de Claude. El modo guiado de arriba funciona igual sin ella.';return}
+ $('iaEstado').textContent='Disponible';
+ try{const l=await sample.limits();if(l?.images){imgOK=true;$('foto').accept=l.images.mediaTypes.join(',')}}catch(e){}
+ fotoInfo();
+}
+const MSG={not_granted:'No se ha dado permiso para usar Claude en esta página.',sampling_disabled:'Claude no está disponible para esta cuenta.',rate_limited:'Se han hecho muchas peticiones seguidas. Prueba de nuevo dentro de un rato.',invalid_json:'La respuesta no llegó en el formato esperado. Pulsa otra vez.',refused:'Claude no ha podido trabajar con ese texto. Prueba con otro enunciado.',image_rejected:'No se ha podido leer la foto. Prueba con otra imagen (JPG o PNG).',session_expired:'Tienes que volver a iniciar sesión en claude.ai.'};
+$('goBtn').addEventListener('click',async()=>{
+ const txt=$('txt').value.trim();
+ if(!sample)return;
+ if(!txt&&!(foto&&imgOK)){$('out').innerHTML='<p class="err">Escribe un enunciado o sube una foto en el paso 1.</p>';return}
+ const et=$('etapa').value;
+ const prompt=`Eres un formador de profesorado de Matemáticas experto en el currículo de Canarias. Transforma un problema de libro de texto para que trabaje el razonamiento y la prueba (criterios 3.1, 3.2, 4.1 y 4.2), en la etapa: ${et}.
+Lo que piden los criterios en esa etapa: ${ETAPAS[et]}
+Movimientos posibles: «¿Tiene razón?» (un personaje afirma algo y hay que decidir), «¿Siempre, a veces o nunca?», «¿Y si…?» (cambiar un dato, criterio 3.2), «¿Pasa con todos?» (buscar y explicar una regla), «Predice antes de calcular» (4.1), «Escribe los pasos» (algoritmo, 4.1 o 4.2).
+Reglas: conserva el contexto y los datos del problema original; usa tres movimientos distintos, al menos uno de C4; ajusta el lenguaje y la exigencia a la etapa (en el 1.er ciclo, con material y sin pedir argumentos formales; en ESO se pueden usar letras); escribe los enunciados para el alumnado en español de Canarias, con «ustedes» y no «vosotros»; no inventes textos del currículo; las afirmaciones matemáticas deben ser correctas.
+${txt?'Problema original:\n"""'+txt.slice(0,3000)+'"""':'El problema está en la foto adjunta de la página del libro; si hay varios, elige el primero que sea un problema.'}
+Responde solo con un objeto JSON con esta forma:
+{"diagnostico":"una frase sobre qué pide ahora el problema y por qué no basta para evaluar razonamiento","versiones":[{"movimiento":"nombre del movimiento","criterio":"3.1","enunciado":"el problema transformado, listo para el alumnado","que_mirar":"qué respuesta muestra razonamiento en esta etapa y qué error es previsible"}],"si_se_bloquean":["pregunta que ayuda sin dar la solución","otra"],"cierre":"una pregunta de cierre para toda la clase"}`;
+ ctl=new AbortController();
+ $('goBtn').disabled=true;$('stopBtn').hidden=false;
+ $('out').innerHTML='<p class="status">Pensando… puede tardar entre medio minuto y un minuto.</p>';
+ try{
+  const opts={signal:ctl.signal};if(foto&&imgOK)opts.images=[foto];
+  const r=await sample.json(prompt,opts);
+  st.res=r;drawRes(r);
+ }catch(e){
+  if(e?.code==='cancelled'){$('out').innerHTML='<p class="vacio">Se ha parado la petición.</p>'}
+  else{$('out').innerHTML=`<p class="err">${esc(MSG[e?.code]||'Ha habido un problema de conexión. Prueba otra vez.')}</p>`;
+   if(e?.code==='not_granted'||e?.code==='sampling_disabled')sample=null}
+ }finally{$('goBtn').disabled=!sample;$('stopBtn').hidden=true}
+});
+$('stopBtn').addEventListener('click',()=>ctl?.abort());
+
+const h=window.claude?.hot;
+h?.snapshot?.(()=>({tab:st.tab,txt:$('txt').value,etapa:$('etapa').value,res:st.res,mov:st.mov,ver:st.ver,chk:st.chk}));
+const start=d=>{
+ if(d&&typeof d==='object'){if(d.txt)$('txt').value=d.txt;if(d.etapa&&ETAPAS[d.etapa])$('etapa').value=d.etapa;if(d.res){st.res=d.res;drawRes(d.res)}if(d.tab)setTab(d.tab);
+  if(d.mov&&GM[d.mov]){st.mov=d.mov;st.ver=d.ver||'';st.chk=Array.isArray(d.chk)?d.chk:[];if(!st.ver)genVer();drawGuia()}}
+ drawEj();initSample();
+};
+h?.ready?h.ready(start):start(h?.data??{});
+}
+</script>
+</body>
+</html>
