@@ -89,6 +89,11 @@ h2{font-size:clamp(24px,3vw,34px);font-weight:800;margin:34px 0 10px}
 .tabla .h{background:var(--card);font-size:14px;font-weight:600;color:var(--mute)}
 .tabla .v{font-family:Nunito,sans-serif;font-weight:900;font-size:clamp(22px,2.6vw,30px)}
 .tabla .q{color:var(--acc)}
+.t9{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 16px}
+@media(max-width:600px){.t9{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.t9 div{background:var(--card);border-radius:12px;padding:10px 8px;text-align:center}
+.t9 b{display:block;font-family:Nunito,sans-serif;font-weight:900;font-size:clamp(18px,2vw,22px)}
+.t9 span{font-size:15px;color:var(--mute)}
 .pred{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .pred input{width:110px;min-height:50px;font-size:20px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg)}
 .msg{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--card);font-weight:600}
@@ -177,8 +182,15 @@ footer{padding:0 0 24px;font-size:14px;color:var(--mute)}
 
 <section class="scr" id="engano">
 <h1>¡Cuidado! Los ejemplos engañan</h1>
-<p class="lead">Unimos puntos de una circunferencia, todos con todos, y contamos en cuántas zonas queda partido el círculo.</p>
-<div class="eng">
+<p class="lead sP">Miramos la tabla del 9 y sumamos las cifras de cada resultado.</p>
+<div class="sP">
+ <div class="t9" id="t9"></div>
+ <p class="big" style="margin:0 0 10px">En los diez casos las cifras suman 9. ¿Cuánto sumarán las cifras de 9 × 11?</p>
+ <div class="pred"><label for="pred9" class="small" style="font-size:16px;font-weight:600">Nuestra predicción</label><input id="pred9" type="number" inputmode="numeric" min="1"><button class="go" id="comp9" type="button">Comprobar</button></div>
+ <div class="msg" id="msg9" hidden></div>
+</div>
+<p class="lead sE">Unimos puntos de una circunferencia, todos con todos, y contamos en cuántas zonas queda partido el círculo.</p>
+<div class="eng sE">
  <div>
   <div class="pts" id="pts" role="group" aria-label="Número de puntos"></div>
   <svg id="circ" viewBox="0 0 400 400" role="img" aria-label="Círculo con los puntos unidos"></svg>
@@ -297,6 +309,12 @@ $('comp').addEventListener('click',()=>{
  const v=parseInt($('pred').value,10);rev=true;np=6;drawCirc();
  const m=$('engMsg');m.hidden=false;m.className='msg mal';
  m.innerHTML=`Con 6 puntos salen <b>31 zonas</b>, no 32. ${v===32?'Ustedes predijeron 32, como casi todo el mundo: ':v===31?'¡Acertaron! Pero ¿lo sabían o lo adivinaron? Fíjense: ':''}cinco ejemplos seguían la regla del doble y el sexto la rompe. <b>Por eso los ejemplos no bastan para probar.</b> Cuenten las zonas en el dibujo para comprobarlo.`;
+});
+/* TABLA DEL 9 (Primaria) */
+$('t9').innerHTML=[1,2,3,4,5,6,7,8,9,10].map(k=>{const v=9*k,d=String(v).split('');return `<div><b>9 × ${k} = ${v}</b><span>${d.length>1?d.join(' + ')+' = 9':'9'}</span></div>`}).join('');
+$('comp9').addEventListener('click',()=>{
+ const v=parseInt($('pred9').value,10),m=$('msg9');m.hidden=false;m.className='msg mal';
+ m.innerHTML=`9 × 11 = 99, y 9 + 9 = <b>18</b>, no 9. ${v===9?'Ustedes predijeron 9, como casi todo el mundo: ':v===18?'¡Acertaron! Pero ¿lo sabían o lo calcularon? Fíjense: ':''}diez ejemplos seguían la regla y el siguiente la rompe. <b>Por eso los ejemplos no bastan para probar.</b> ¿Qué sí se cumple siempre? Miren el 18: también es de la tabla del 9.`;
 });
 const TR={
  P:{c:'«Al multiplicar dos números, el resultado es más grande que los dos.»',l:[['3 × 4 = 12',1],['5 × 6 = 30',1],['2 × 9 = 18',1],['10 × 7 = 70',1],['8 × 1 = 8',0]],f:'¡Contraejemplo! 8 × 1 = 8, que no es más grande que 8. Con un solo caso basta: la conjetura es falsa. (¿Y con 0? ¿Y con 0,5?)'},
